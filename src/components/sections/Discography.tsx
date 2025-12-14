@@ -82,120 +82,104 @@ export default function Discography() {
 
     return (
         <section className="min-h-screen py-24 bg-gradient-to-b from-[#050505] via-[#0a0a1a] to-[#050505] overflow-hidden flex flex-col justify-center">
-            <div className="max-w-7xl mx-auto px-4">
+            <div className="max-w-7xl mx-auto px-4 w-full">
                 <h2 className="text-3xl md:text-5xl font-bold mb-16 text-center text-white/90">Discography</h2>
+            </div>
 
-                <div className="relative coverflow-container">
-                    <Swiper
-                        effect={"coverflow"}
-                        grabCursor={true}
-                        centeredSlides={true}
-                        slidesPerView={5}
-                        initialSlide={2}
-                        speed={600}
-                        coverflowEffect={{
-                            rotate: 25,
-                            stretch: 0,
-                            depth: 250,
-                            modifier: 1,
-                            slideShadows: true,
-                        }}
-                        pagination={{
-                            clickable: true,
-                        }}
-                        modules={[EffectCoverflow, Pagination]}
-                        className="w-full py-8"
-                        onSlideChange={(swiper: SwiperType) => setActiveIndex(swiper.realIndex)}
-                        breakpoints={{
-                            0: {
-                                slidesPerView: 3,
-                                coverflowEffect: {
-                                    rotate: 20,
-                                    depth: 180,
-                                    modifier: 1,
-                                },
-                            },
-                            768: {
-                                slidesPerView: 5,
-                                coverflowEffect: {
-                                    rotate: 25,
-                                    depth: 250,
-                                    modifier: 1,
-                                },
-                            },
-                        }}
-                    >
-                        {releases.map((release, index) => (
-                            <SwiperSlide
-                                key={release.id}
-                                style={{ width: "280px" }}
+            <div className="relative coverflow-container w-full">
+                <Swiper
+                    effect={"coverflow"}
+                    grabCursor={true}
+                    centeredSlides={true}
+                    slidesPerView={"auto"}
+                    initialSlide={2}
+                    speed={600}
+                    coverflowEffect={{
+                        rotate: 25,
+                        stretch: 0,
+                        depth: 250,
+                        modifier: 1,
+                        slideShadows: true,
+                    }}
+                    pagination={{
+                        clickable: true,
+                    }}
+                    modules={[EffectCoverflow, Pagination]}
+                    className="w-full py-8"
+                    onSlideChange={(swiper: SwiperType) => setActiveIndex(swiper.realIndex)}
+                >
+                    {releases.map((release, index) => (
+                        <SwiperSlide
+                            key={release.id}
+                            className="discography-slide"
+                        >
+                            <div
+                                onClick={() => handleSlideClick(index)}
+                                className="relative cursor-pointer group"
+                                style={{ perspective: "1000px" }}
                             >
+                                {/* Main Album Cover */}
                                 <div
-                                    onClick={() => handleSlideClick(index)}
-                                    className="relative cursor-pointer group"
-                                    style={{ perspective: "1000px" }}
+                                    className="relative aspect-square rounded-xl overflow-hidden shadow-2xl border border-white/10"
+                                    style={{
+                                        transformStyle: "preserve-3d",
+                                    }}
                                 >
-                                    {/* Main Album Cover */}
-                                    <div
-                                        className="relative aspect-square rounded-xl overflow-hidden shadow-2xl border border-white/10"
-                                        style={{
-                                            transformStyle: "preserve-3d",
-                                        }}
-                                    >
-                                        <Image
-                                            src={release.artwork}
-                                            alt={release.title}
-                                            fill
-                                            className="object-cover"
-                                        />
-                                        {/* Click overlay with icon */}
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
-                                            <div className="bg-white/20 backdrop-blur-sm rounded-full p-4 border border-white/30 hover:bg-white/30 transition-colors">
-                                                <ExternalLink className="text-white" size={28} />
-                                            </div>
+                                    <Image
+                                        src={release.artwork}
+                                        alt={release.title}
+                                        fill
+                                        className="object-cover"
+                                    />
+                                    {/* Click overlay with icon */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+                                        <div className="bg-white/20 backdrop-blur-sm rounded-full p-4 border border-white/30 hover:bg-white/30 transition-colors">
+                                            <ExternalLink className="text-white" size={28} />
                                         </div>
                                     </div>
-
-                                    {/* Reflection */}
-                                    <div
-                                        className="relative h-12 w-full rounded-b-xl overflow-hidden mt-1"
-                                        style={{
-                                            transform: "scaleY(-1)",
-                                            maskImage: "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, transparent 30%)",
-                                            WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, transparent 30%)",
-                                        }}
-                                    >
-                                        <Image
-                                            src={release.artwork}
-                                            alt=""
-                                            fill
-                                            className="object-cover object-bottom opacity-30 blur-[1px]"
-                                        />
-                                    </div>
                                 </div>
-                            </SwiperSlide>
-                        ))}
-                    </Swiper>
 
-                    {/* Active Song Title */}
-                    <div className="text-center mt-4">
-                        <AnimatePresence mode="wait">
-                            <motion.div
-                                key={activeIndex}
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.2 }}
-                            >
-                                <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">
-                                    {releases[activeIndex]?.title}
-                                </h3>
-                                <p className="text-sm text-white/50">Apr1x</p>
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
+                                {/* Reflection */}
+                                <div
+                                    className="relative h-12 w-full rounded-b-xl overflow-hidden mt-1"
+                                    style={{
+                                        transform: "scaleY(-1)",
+                                        maskImage: "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, transparent 30%)",
+                                        WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, transparent 30%)",
+                                    }}
+                                >
+                                    <Image
+                                        src={release.artwork}
+                                        alt=""
+                                        fill
+                                        className="object-cover object-bottom opacity-30 blur-[1px]"
+                                    />
+                                </div>
+                            </div>
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
+
+                {/* Active Song Title */}
+                <div className="text-center mt-4">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={activeIndex}
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            transition={{ duration: 0.2 }}
+                        >
+                            <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">
+                                {releases[activeIndex]?.title}
+                            </h3>
+                            <p className="text-sm text-white/50">Apr1x</p>
+                        </motion.div>
+                    </AnimatePresence>
                 </div>
+            </div>
 
+            <div className="max-w-7xl mx-auto px-4 w-full">
                 <div className="flex flex-wrap justify-center gap-6 mt-16">
                     {platforms.map((platform, index) => (
                         <motion.a
@@ -217,6 +201,13 @@ export default function Discography() {
 
             {/* Custom pagination styles */}
             <style jsx global>{`
+                .coverflow-container {
+                    width: 100%;
+                    overflow: hidden;
+                }
+                .coverflow-container .swiper {
+                    overflow: visible;
+                }
                 .swiper-pagination {
                     position: relative !important;
                     margin-top: 1.5rem !important;
@@ -232,6 +223,16 @@ export default function Discography() {
                 }
                 .swiper-pagination-bullet-active {
                     background: #3b82f6 !important;
+                }
+                .discography-slide {
+                    width: 280px !important;
+                    max-width: 80vw;
+                }
+                @media (max-width: 767px) {
+                    .discography-slide {
+                        width: 200px !important;
+                        max-width: 60vw;
+                    }
                 }
             `}</style>
         </section>
