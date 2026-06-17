@@ -16,30 +16,48 @@ import "swiper/css/pagination";
 const releases = [
     {
         id: 1,
+        title: "Blind Faith",
+        artwork: "/artworks/blind_faith.jpg",
+        url: "https://avexedm.lnk.to/blind-faithTW",
+    },
+    {
+        id: 2,
+        title: "Horizon",
+        artwork: "/artworks/horizon.jpg",
+        url: "https://artists.landr.com/horizon_apr1x",
+    },
+    {
+        id: 3,
+        title: "HIGH",
+        artwork: "/artworks/high.jpg",
+        url: "https://artists.landr.com/high_single",
+    },
+    {
+        id: 4,
         title: "Anywhere",
         artwork: "/artworks/anywhere.jpg",
         url: "https://artists.landr.com/057914001692",
     },
     {
-        id: 2,
+        id: 5,
         title: "Awaking",
         artwork: "/artworks/awaking.png",
         url: "https://artists.landr.com/990591650565",
     },
     {
-        id: 3,
+        id: 6,
         title: "Departure",
         artwork: "/artworks/departure.jpg",
         url: "https://artists.landr.com/990591646308",
     },
     {
-        id: 4,
+        id: 7,
         title: "Stardust",
         artwork: "/artworks/stardust.png",
         url: "https://artists.landr.com/apr1x-stardust",
     },
     {
-        id: 5,
+        id: 8,
         title: "You & I",
         artwork: "/artworks/you_and_i.jpg",
         url: "https://artists.landr.com/057914001692",
@@ -53,7 +71,7 @@ const platforms = [
 ];
 
 export default function Discography() {
-    const [activeIndex, setActiveIndex] = useState(2);
+    const [activeIndex, setActiveIndex] = useState(4);
     const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
@@ -69,7 +87,7 @@ export default function Discography() {
 
     if (!isMounted) {
         return (
-            <section className="min-h-screen py-24 bg-gradient-to-b from-[#050505] via-[#0a0a1a] to-[#050505] overflow-hidden flex flex-col justify-center">
+            <section className="min-h-screen py-24 bg-transparent overflow-hidden flex flex-col justify-center">
                 <div className="max-w-7xl mx-auto px-4">
                     <h2 className="text-3xl md:text-5xl font-bold mb-16 text-center text-white/90">Discography</h2>
                     <div className="h-[400px] flex items-center justify-center">
@@ -81,7 +99,7 @@ export default function Discography() {
     }
 
     return (
-        <section className="min-h-screen py-24 bg-gradient-to-b from-[#050505] via-[#0a0a1a] to-[#050505] overflow-hidden flex flex-col justify-center">
+        <section className="min-h-screen py-24 bg-transparent overflow-hidden flex flex-col justify-center">
             <div className="max-w-7xl mx-auto px-4 w-full">
                 <h2 className="text-3xl md:text-5xl font-bold mb-16 text-center text-white/90">Discography</h2>
             </div>
@@ -92,7 +110,7 @@ export default function Discography() {
                     grabCursor={true}
                     centeredSlides={true}
                     slidesPerView={"auto"}
-                    initialSlide={2}
+                    initialSlide={4}
                     speed={600}
                     coverflowEffect={{
                         rotate: 25,
@@ -108,10 +126,23 @@ export default function Discography() {
                     className="w-full py-8"
                     onSlideChange={(swiper: SwiperType) => setActiveIndex(swiper.realIndex)}
                 >
-                    {releases.map((release, index) => (
+                    {releases.map((release, index) => {
+                        const distance = Math.abs(index - activeIndex);
+                        let blurPx = 0;
+                        let opacity = 1;
+                        if (distance === 3) { blurPx = 4; opacity = 0.85; }
+                        else if (distance === 4) { blurPx = 14; opacity = 0.25; }
+                        else if (distance >= 5) { blurPx = 24; opacity = 0; }
+                        return (
                         <SwiperSlide
                             key={release.id}
                             className="discography-slide"
+                            style={{
+                                filter: `blur(${blurPx}px)`,
+                                opacity,
+                                transition: "filter 0.4s ease, opacity 0.4s ease",
+                                pointerEvents: distance >= 4 ? "none" : "auto",
+                            }}
                         >
                             <div
                                 onClick={() => handleSlideClick(index)}
@@ -157,7 +188,8 @@ export default function Discography() {
                                 </div>
                             </div>
                         </SwiperSlide>
-                    ))}
+                        );
+                    })}
                 </Swiper>
 
                 {/* Active Song Title */}
